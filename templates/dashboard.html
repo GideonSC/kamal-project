@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-label">Saved Properties</div>
+      <div class="stat-value">{{ properties_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-label">Prediction Records</div>
+      <div class="stat-value">{{ predictions_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-label">Next Action</div>
+      <div class="stat-value stat-small"><a href="{{ url_for('main.predict') }}">Run valuation</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 mb-0">Recent Property Valuations</h2>
+      <a href="{{ url_for('main.history') }}">View all</a>
+    </div>
+    {% if records %}
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Location</th>
+              <th>Estimated Value</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for record in records %}
+              <tr>
+                <td>{{ record.property.property_name }}</td>
+                <td>{{ record.property.property_type }}</td>
+                <td>{{ record.property.city }}, {{ record.property.state }}</td>
+                <td>&#8358;{{ "{:,.2f}".format(record.predicted_price) }}</td>
+                <td>{{ record.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="mb-0 text-muted">No prediction records yet. Start by running a valuation.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
